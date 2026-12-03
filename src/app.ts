@@ -8,7 +8,10 @@ import {
 } from "./api/v1/middleware/logger";
 import errorHandler from "./api/v1/middleware/errorHandler";
 import loanRoutes from "./api/v1/routes/loanRoutes";
-
+// Import the new userRoutes
+import userRoutes from "./api/v1/routes/userRoutes";
+// Import the new adminRoutes
+import adminRoutes from "./api/v1/routes/adminRoutes";
 
 // initialize the express application
 const app: Express = express();
@@ -63,6 +66,11 @@ app.get("/api/v1/health", (req, res) => {
 // "/api/v1/loans" will prefix all loan routes
 app.use("/api/v1/loans", loanRoutes);
 
+// Mount the user routes under /user
+app.use("/api/v1/users", userRoutes);
+
+// Mount the admin routes under /admin
+app.use("/api/v1/admin", adminRoutes);
 
 // Global error handling middleware (MUST be applied last)
 app.use(errorHandler);
